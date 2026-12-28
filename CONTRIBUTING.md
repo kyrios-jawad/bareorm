@@ -38,7 +38,8 @@ Use a scratch database. The tests create and drop their own schemas. Without `TE
 | `pnpm test:watch` | Run tests again as you edit |
 | `pnpm typecheck` | Check types only |
 | `pnpm docs:dev` | Preview the documentation site |
-| `pnpm bench` | Run the benchmarks (needs `BENCH_DATABASE_URL`) |
+| `pnpm bench` | Time one kind of query at a time (needs `BENCH_DATABASE_URL`) |
+| `pnpm bench:load` | Measure latency under steady traffic (needs `BENCH_DATABASE_URL`) |
 
 ## Where things are
 

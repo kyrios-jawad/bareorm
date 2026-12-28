@@ -104,18 +104,27 @@ The [guide](https://kyrios-jawad.github.io/bareorm/guide/getting-started) covers
 
 ## Performance
 
-Operations per second, where higher is better:
+A small web API was given steady traffic. This is the time within which 99% of requests finished, so lower is better:
+
+| Requests per second | BareORM | postgres.js | Drizzle | Prisma 7 | Prisma 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 500 | **1.7 ms** | 2.0 ms | 3.2 ms | 4.5 ms | 13 ms |
+| 1,000 | 1.9 ms | **1.9 ms** | 3.9 ms | 8.2 ms | 420 ms |
+| 2,000 | 3.6 ms | **2.6 ms** | 16 ms | fell behind | fell behind |
+| 4,000 | 140 ms | **108 ms** | fell behind | fell behind | fell behind |
+
+Operations per second, one kind of query at a time, where higher is better:
 
 | Test | BareORM | postgres.js | Drizzle | Prisma 7 | Prisma 8 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Find by id | **24,824** | 20,981 | 5,214 | 2,959 | 2,176 |
-| Find by id, 64 at once | 167,138 | **186,483** | 20,621 | 20,061 | 3,995 |
-| 5,000 rows | **477** | 363 | 150 | 85 | 25 |
-| 50 users with their posts | **3,475** | 3,281 | 1,002 | 950 | 489 |
-| Insert 1,000 rows | **238** | 199 | 40 | 18 | 56 |
-| Transaction: read and update | **2,625** | 2,129 | 908 | 538 | 387 |
+| Find by id | **9,972** | 8,364 | 2,615 | 1,319 | 1,185 |
+| 5,000 rows | **303** | 235 | 89 | 47 | 11 |
+| 50 users with their posts | 1,935 | **1,981** | 633 | 518 | 273 |
+| Insert 1,000 rows | **119** | 107 | 23 | 9 | 28 |
+| Update by id | 4,055 | **4,409** | 2,207 | 1,676 | 979 |
+| Transaction: read and update | **3,009** | 2,070 | 1,183 | 667 | 479 |
 
-These come from one laptop with a local database, and each library used its default settings. BareORM was faster than Drizzle and Prisma in all 14 tests. postgres.js, which is a driver and not an ORM, was faster in three. The [benchmark page](https://kyrios-jawad.github.io/bareorm/benchmarks) has every result, the method and its limits.
+These come from one laptop with a local database, and each library used its default settings. BareORM was faster than Drizzle and Prisma in all 14 query tests. postgres.js, which is a driver and not an ORM, was faster in four. The [benchmark page](https://kyrios-jawad.github.io/bareorm/benchmarks) has every result, the method and its limits, and there are longer comparisons with [Prisma](https://kyrios-jawad.github.io/bareorm/compare/prisma), [Drizzle](https://kyrios-jawad.github.io/bareorm/compare/drizzle) and [postgres.js](https://kyrios-jawad.github.io/bareorm/compare/postgres-js).
 
 ## What it does not do
 

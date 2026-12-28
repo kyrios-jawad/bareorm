@@ -6,7 +6,7 @@ aside: false
 
 # Benchmarks
 
-At 2,000 requests per second, 99% of BareORM's requests finished within 3.7 milliseconds. Drizzle needed 16 milliseconds, and neither version of Prisma could keep up. postgres.js, which is a driver and not an ORM, was slightly ahead at 2.6 milliseconds.
+At 2,000 requests per second, 99% of BareORM's requests finished within 4 milliseconds. Drizzle needed 16 milliseconds, and neither version of Prisma could keep up. postgres.js, which is a driver and not an ORM, was slightly ahead at 2.6 milliseconds.
 
 At 4,000 requests per second, only BareORM and postgres.js kept up. Both were close to their limit, and postgres.js was again faster.
 
@@ -30,6 +30,8 @@ CPU is the share of one processor core used by the API process, so it can pass 1
 
 Choose a measurement. The best figure in each row is in bold.
 
+BareORM handled more operations per second than Drizzle and Prisma in all 14 tests. postgres.js was ahead of BareORM in four: joins that return 200 rows, users with their posts, updates, and 64 inserts at once. The last one is the only wide gap.
+
 <BenchTable />
 
 "64 at once" means that 64 callers were waiting for results at the same moment. Their time includes waiting for a free connection.
@@ -44,7 +46,7 @@ Prisma 7 has no join in its query API. For the two join tests it selects the aut
 
 The tables hold 10,000 users and 50,000 posts. Every library used its default settings and at most 10 connections. Drizzle ran on the postgres.js driver. Before any timing, each library had to return the correct rows.
 
-**Steady traffic.** The API and the program that sends the requests are separate processes. Each rate ran three times per library, for five seconds after a one-second warm-up, and the libraries took turns going first. All of them received the same requests at the same moments. The clock starts when a request is due, not when it is sent, so time spent in a queue counts. Tests that leave this out make overloaded systems look much better than they are.
+**Steady traffic.** The API and the program that sends the requests are separate processes. Each rate ran three times per library, for five seconds after a one-second warm-up, and the order of the libraries changed each time. All of them received the same requests at the same moments. The clock starts when a request is due, not when it is sent, so time spent in a queue counts. Tests that leave this out make overloaded systems look much better than they are.
 
 **One query at a time.** The libraries took turns in slices of 250 milliseconds, so that a change in the computer's speed affected all of them. Every query was timed, and the percentiles come from all of the slices together. Operations per second is the median slice.
 

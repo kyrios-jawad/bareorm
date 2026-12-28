@@ -9,7 +9,7 @@ When you look up a row by its id, PostgreSQL finishes its part very quickly. Mos
 
 It has its own driver, which speaks the PostgreSQL protocol over a socket. The ORM and the driver know about each other, and most of the speed comes from that.
 
-The figures on this page compare BareORM with itself, with one feature turned off at a time. They come from separate runs to the [benchmarks](../benchmarks), so the totals differ.
+The figures on this page compare BareORM with itself, with one feature turned off at a time. They come from separate runs to the [benchmarks](../benchmarks), on a database that did not wait for the disk (`fsync` off), so the totals differ.
 
 ## Each query is prepared once
 

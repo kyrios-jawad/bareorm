@@ -238,7 +238,7 @@ BareORM's migrations are written by hand, with an `up` and a `down`, and the com
 
 <BenchVersus against="drizzle" />
 
-Most of the difference comes from prepared statements. BareORM prepares every query by itself. Drizzle does it when you call `.prepare()` on a query, which this test did not do, because each library ran with its defaults. The [benchmark page](../benchmarks) explains the method and its limits.
+Much of the difference comes from prepared statements. BareORM prepares every query by itself. Drizzle does it when you call `.prepare()` on a query, which this test did not do, because each library ran with its defaults. The [benchmark page](../benchmarks) explains the method and its limits.
 
 ## Which one to choose
 
