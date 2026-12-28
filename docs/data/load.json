@@ -1,0 +1,169 @@
+{
+ "server": {
+  "version": "17.11",
+  "fsync": "on",
+  "synchronous_commit": "on"
+ },
+ "results": [
+  {
+   "rate": 500,
+   "by": {
+    "bareorm": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 468,
+     "p50": 0.653,
+     "p95": 1.33,
+     "p99": null,
+     "p999": null,
+     "max": 2.63,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 22,
+     "memory": 59
+    },
+    "postgresjs": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 468,
+     "p50": 0.758,
+     "p95": 4.53,
+     "p99": null,
+     "p999": null,
+     "max": 14.6,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 29,
+     "memory": 56
+    },
+    "drizzle": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 468,
+     "p50": 0.811,
+     "p95": 1.86,
+     "p99": null,
+     "p999": null,
+     "max": 2.66,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 49,
+     "memory": 71
+    },
+    "prisma7": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 468,
+     "p50": 1.26,
+     "p95": 3.18,
+     "p99": null,
+     "p999": null,
+     "max": 11.9,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 56,
+     "memory": 118
+    },
+    "prisma8": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 468,
+     "p50": 1.47,
+     "p95": 3.8,
+     "p99": null,
+     "p999": null,
+     "max": 6.45,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 45,
+     "memory": 152
+    }
+   }
+  },
+  {
+   "rate": 4000,
+   "by": {
+    "bareorm": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 3916,
+     "p50": 0.497,
+     "p95": 1.19,
+     "p99": 1.61,
+     "p999": null,
+     "max": 2.81,
+     "p99ByRound": [
+      1.61
+     ],
+     "cpu": 85,
+     "memory": 70
+    },
+    "postgresjs": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 3916,
+     "p50": 0.452,
+     "p95": 1.18,
+     "p99": 1.73,
+     "p999": null,
+     "max": 4.55,
+     "p99ByRound": [
+      1.73
+     ],
+     "cpu": 81,
+     "memory": 64
+    },
+    "drizzle": {
+     "overloaded": false,
+     "failed": 0,
+     "samples": 3916,
+     "p50": 110,
+     "p95": 226,
+     "p99": 241,
+     "p999": null,
+     "max": 249,
+     "p99ByRound": [
+      241
+     ],
+     "cpu": 139,
+     "memory": 137
+    },
+    "prisma7": {
+     "overloaded": true,
+     "failed": 0,
+     "samples": 141,
+     "p50": 628,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 660,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 150,
+     "memory": 200
+    },
+    "prisma8": {
+     "overloaded": true,
+     "failed": 0,
+     "samples": 0,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": null,
+     "p99ByRound": [
+      null
+     ],
+     "cpu": 174,
+     "memory": 230
+    }
+   }
+  }
+ ]
+}

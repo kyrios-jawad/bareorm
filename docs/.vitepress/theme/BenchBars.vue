@@ -1,6 +1,6 @@
 <script setup lang="ts">
-defineProps<{ title: string; bars: Array<{ name: string; value: number; own?: boolean }> }>();
-const format = (value: number) => value.toLocaleString('en-US');
+export interface Bar { name: string; label: string; value: number; own?: boolean }
+defineProps<{ title: string; bars: Bar[] }>();
 </script>
 
 <template>
@@ -11,7 +11,7 @@ const format = (value: number) => value.toLocaleString('en-US');
         <dt>{{ bar.name }}</dt>
         <dd>
           <i :style="{ '--share': bar.value / Math.max(...bars.map((other) => other.value)) }" />
-          {{ format(bar.value) }}
+          {{ bar.label }}
         </dd>
       </div>
     </dl>

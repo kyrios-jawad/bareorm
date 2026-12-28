@@ -42,6 +42,7 @@
     "check": "pnpm typecheck && pnpm test && pnpm build && pnpm verify:package",
     "prepack": "pnpm build",
     "bench": "pnpm build && node bench/run.mjs",
+    "bench:load": "pnpm build && node bench/load.mjs",
     "bench:prisma": "pnpm --dir bench/prisma7 setup:bench && pnpm --dir bench/prisma8 setup:bench",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",

@@ -1,0 +1,709 @@
+{
+ "server": {
+  "version": "17.11",
+  "fsync": "on",
+  "synchronous_commit": "on"
+ },
+ "results": [
+  {
+   "scenario": "Find by id",
+   "by": {
+    "bareorm": {
+     "ops": 16101,
+     "samples": 3442,
+     "p50": 0.0506,
+     "p95": 0.112,
+     "p99": 0.183,
+     "p999": null,
+     "max": 0.617
+    },
+    "postgresjs": {
+     "ops": 11360,
+     "samples": 2646,
+     "p50": 0.0577,
+     "p95": 0.188,
+     "p99": 0.261,
+     "p999": null,
+     "max": 0.614
+    },
+    "drizzle": {
+     "ops": 3529,
+     "samples": 815,
+     "p50": 0.248,
+     "p95": 0.415,
+     "p99": null,
+     "p999": null,
+     "max": 3.11
+    },
+    "prisma7": {
+     "ops": 2312,
+     "samples": 502,
+     "p50": 0.386,
+     "p95": 0.603,
+     "p99": null,
+     "p999": null,
+     "max": 1.06
+    },
+    "prisma8": {
+     "ops": 1705,
+     "samples": 351,
+     "p50": 0.515,
+     "p95": 0.855,
+     "p99": null,
+     "p999": null,
+     "max": 1.81
+    }
+   }
+  },
+  {
+   "scenario": "Find by id, 64 at once",
+   "by": {
+    "bareorm": {
+     "ops": 90525,
+     "samples": 23986,
+     "p50": 0.333,
+     "p95": 1.67,
+     "p99": 4.58,
+     "p999": 7.97,
+     "max": 8.5
+    },
+    "postgresjs": {
+     "ops": 71820,
+     "samples": 14767,
+     "p50": 0.479,
+     "p95": 3.6,
+     "p99": 7.98,
+     "p999": 9.9,
+     "max": 10
+    },
+    "drizzle": {
+     "ops": 9447,
+     "samples": 2424,
+     "p50": 3.8,
+     "p95": 17.2,
+     "p99": 34.6,
+     "p999": null,
+     "max": 35
+    },
+    "prisma7": {
+     "ops": 12028,
+     "samples": 3137,
+     "p50": 3.34,
+     "p95": 5.89,
+     "p99": 26.8,
+     "p999": null,
+     "max": 28.2
+    },
+    "prisma8": {
+     "ops": 2810,
+     "samples": 635,
+     "p50": 20.9,
+     "p95": 32.2,
+     "p99": null,
+     "p999": null,
+     "max": 52.2
+    }
+   }
+  },
+  {
+   "scenario": "100 rows",
+   "by": {
+    "bareorm": {
+     "ops": 7357,
+     "samples": 1479,
+     "p50": 0.117,
+     "p95": 0.219,
+     "p99": 0.315,
+     "p999": null,
+     "max": 0.566
+    },
+    "postgresjs": {
+     "ops": 6247,
+     "samples": 1281,
+     "p50": 0.135,
+     "p95": 0.255,
+     "p99": 0.338,
+     "p999": null,
+     "max": 0.447
+    },
+    "drizzle": {
+     "ops": 2495,
+     "samples": 511,
+     "p50": 0.332,
+     "p95": 0.623,
+     "p99": null,
+     "p999": null,
+     "max": 1.33
+    },
+    "prisma7": {
+     "ops": 1683,
+     "samples": 341,
+     "p50": 0.51,
+     "p95": 0.87,
+     "p99": null,
+     "p999": null,
+     "max": 2.14
+    },
+    "prisma8": {
+     "ops": 663,
+     "samples": 140,
+     "p50": 1.38,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 2.74
+    }
+   }
+  },
+  {
+   "scenario": "100 rows, 64 at once",
+   "by": {
+    "bareorm": {
+     "ops": 22629,
+     "samples": 5082,
+     "p50": 1.95,
+     "p95": 3.49,
+     "p99": 18.4,
+     "p999": null,
+     "max": 23.4
+    },
+    "postgresjs": {
+     "ops": 13028,
+     "samples": 3236,
+     "p50": 3.47,
+     "p95": 5.29,
+     "p99": 22.7,
+     "p999": null,
+     "max": 24
+    },
+    "drizzle": {
+     "ops": 2646,
+     "samples": 772,
+     "p50": 16,
+     "p95": 40.9,
+     "p99": null,
+     "p999": null,
+     "max": 57.5
+    },
+    "prisma7": {
+     "ops": 2471,
+     "samples": 610,
+     "p50": 24.3,
+     "p95": 28,
+     "p99": null,
+     "p999": null,
+     "max": 40.3
+    },
+    "prisma8": {
+     "ops": 753,
+     "samples": 265,
+     "p50": 75.9,
+     "p95": 88.3,
+     "p99": null,
+     "p999": null,
+     "max": 107
+    }
+   }
+  },
+  {
+   "scenario": "5,000 rows",
+   "by": {
+    "bareorm": {
+     "ops": 483,
+     "samples": 99,
+     "p50": 2,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 3.42
+    },
+    "postgresjs": {
+     "ops": 370,
+     "samples": 77,
+     "p50": 2.55,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 4.07
+    },
+    "drizzle": {
+     "ops": 141,
+     "samples": 30,
+     "p50": 6.69,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 8.3
+    },
+    "prisma7": {
+     "ops": 83,
+     "samples": 18,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 15.4
+    },
+    "prisma8": {
+     "ops": 25,
+     "samples": 6,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 43.4
+    }
+   }
+  },
+  {
+   "scenario": "List of 100 ids",
+   "by": {
+    "bareorm": {
+     "ops": 5554,
+     "samples": 1133,
+     "p50": 0.162,
+     "p95": 0.265,
+     "p99": 0.364,
+     "p999": null,
+     "max": 0.858
+    },
+    "postgresjs": {
+     "ops": 4874,
+     "samples": 987,
+     "p50": 0.187,
+     "p95": 0.285,
+     "p99": null,
+     "p999": null,
+     "max": 0.569
+    },
+    "drizzle": {
+     "ops": 1441,
+     "samples": 291,
+     "p50": 0.65,
+     "p95": 0.883,
+     "p99": null,
+     "p999": null,
+     "max": 1.39
+    },
+    "prisma7": {
+     "ops": 1283,
+     "samples": 266,
+     "p50": 0.666,
+     "p95": 1.13,
+     "p99": null,
+     "p999": null,
+     "max": 3.2
+    },
+    "prisma8": {
+     "ops": 668,
+     "samples": 137,
+     "p50": 1.38,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 2.36
+    }
+   }
+  },
+  {
+   "scenario": "Join, 20 rows",
+   "by": {
+    "bareorm": {
+     "ops": 4891,
+     "samples": 1193,
+     "p50": 0.14,
+     "p95": 0.26,
+     "p99": 0.346,
+     "p999": null,
+     "max": 0.48
+    },
+    "postgresjs": {
+     "ops": 7105,
+     "samples": 1467,
+     "p50": 0.123,
+     "p95": 0.216,
+     "p99": 0.29,
+     "p999": null,
+     "max": 0.666
+    },
+    "drizzle": {
+     "ops": 2814,
+     "samples": 704,
+     "p50": 0.262,
+     "p95": 0.41,
+     "p99": null,
+     "p999": null,
+     "max": 0.7
+    },
+    "prisma7": {
+     "ops": 1754,
+     "samples": 371,
+     "p50": 0.556,
+     "p95": 0.807,
+     "p99": null,
+     "p999": null,
+     "max": 1.88
+    },
+    "prisma8": {
+     "ops": 1974,
+     "samples": 433,
+     "p50": 0.468,
+     "p95": 0.672,
+     "p99": null,
+     "p999": null,
+     "max": 1.3
+    }
+   }
+  },
+  {
+   "scenario": "Join, 200 rows",
+   "by": {
+    "bareorm": {
+     "ops": 1396,
+     "samples": 287,
+     "p50": 0.663,
+     "p95": 0.847,
+     "p99": null,
+     "p999": null,
+     "max": 1.9
+    },
+    "postgresjs": {
+     "ops": 1401,
+     "samples": 299,
+     "p50": 0.627,
+     "p95": 0.811,
+     "p99": null,
+     "p999": null,
+     "max": 1.01
+    },
+    "drizzle": {
+     "ops": 1201,
+     "samples": 242,
+     "p50": 0.842,
+     "p95": 0.995,
+     "p99": null,
+     "p999": null,
+     "max": 1.46
+    },
+    "prisma7": {
+     "ops": 1013,
+     "samples": 219,
+     "p50": 0.876,
+     "p95": 1.41,
+     "p99": null,
+     "p999": null,
+     "max": 2.56
+    },
+    "prisma8": {
+     "ops": 775,
+     "samples": 156,
+     "p50": 1.25,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 2.04
+    }
+   }
+  },
+  {
+   "scenario": "50 users with their posts",
+   "by": {
+    "bareorm": {
+     "ops": 2547,
+     "samples": 535,
+     "p50": 0.348,
+     "p95": 0.567,
+     "p99": null,
+     "p999": null,
+     "max": 0.989
+    },
+    "postgresjs": {
+     "ops": 2695,
+     "samples": 552,
+     "p50": 0.346,
+     "p95": 0.514,
+     "p99": null,
+     "p999": null,
+     "max": 0.715
+    },
+    "drizzle": {
+     "ops": 926,
+     "samples": 190,
+     "p50": 1.01,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 1.78
+    },
+    "prisma7": {
+     "ops": 804,
+     "samples": 185,
+     "p50": 1.08,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 3.05
+    },
+    "prisma8": {
+     "ops": 437,
+     "samples": 93,
+     "p50": 2.04,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 6.17
+    }
+   }
+  },
+  {
+   "scenario": "Insert one row",
+   "by": {
+    "bareorm": {
+     "ops": 7498,
+     "samples": 1534,
+     "p50": 0.112,
+     "p95": 0.24,
+     "p99": 0.359,
+     "p999": null,
+     "max": 0.748
+    },
+    "postgresjs": {
+     "ops": 6583,
+     "samples": 1353,
+     "p50": 0.126,
+     "p95": 0.275,
+     "p99": 0.353,
+     "p999": null,
+     "max": 0.591
+    },
+    "drizzle": {
+     "ops": 3239,
+     "samples": 657,
+     "p50": 0.254,
+     "p95": 0.499,
+     "p99": null,
+     "p999": null,
+     "max": 1.01
+    },
+    "prisma7": {
+     "ops": 2227,
+     "samples": 493,
+     "p50": 0.352,
+     "p95": 0.63,
+     "p99": null,
+     "p999": null,
+     "max": 1.07
+    },
+    "prisma8": {
+     "ops": 1541,
+     "samples": 311,
+     "p50": 0.601,
+     "p95": 0.981,
+     "p99": null,
+     "p999": null,
+     "max": 1.9
+    }
+   }
+  },
+  {
+   "scenario": "Insert one row, 64 at once",
+   "by": {
+    "bareorm": {
+     "ops": 19823,
+     "samples": 4815,
+     "p50": 2.31,
+     "p95": 4.39,
+     "p99": 12.2,
+     "p999": null,
+     "max": 13.8
+    },
+    "postgresjs": {
+     "ops": 26716,
+     "samples": 6457,
+     "p50": 1.69,
+     "p95": 3.21,
+     "p99": 14.3,
+     "p999": null,
+     "max": 23.8
+    },
+    "drizzle": {
+     "ops": 6076,
+     "samples": 1763,
+     "p50": 5.19,
+     "p95": 16.2,
+     "p99": 44.6,
+     "p999": null,
+     "max": 45.3
+    },
+    "prisma7": {
+     "ops": 6401,
+     "samples": 1399,
+     "p50": 9.51,
+     "p95": 12.4,
+     "p99": 14.7,
+     "p999": null,
+     "max": 16.1
+    },
+    "prisma8": {
+     "ops": 3318,
+     "samples": 723,
+     "p50": 18.9,
+     "p95": 24,
+     "p99": null,
+     "p999": null,
+     "max": 27.8
+    }
+   }
+  },
+  {
+   "scenario": "Insert 1,000 rows",
+   "by": {
+    "bareorm": {
+     "ops": 205,
+     "samples": 43,
+     "p50": 4.58,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 6.53
+    },
+    "postgresjs": {
+     "ops": 173,
+     "samples": 37,
+     "p50": 5.36,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 8.58
+    },
+    "drizzle": {
+     "ops": 39,
+     "samples": 8,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 26.5
+    },
+    "prisma7": {
+     "ops": 16,
+     "samples": 4,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 68.9
+    },
+    "prisma8": {
+     "ops": 52,
+     "samples": 12,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 20.8
+    }
+   }
+  },
+  {
+   "scenario": "Update by id",
+   "by": {
+    "bareorm": {
+     "ops": 4769,
+     "samples": 1256,
+     "p50": 0.114,
+     "p95": 0.266,
+     "p99": 1.07,
+     "p999": null,
+     "max": 3.24
+    },
+    "postgresjs": {
+     "ops": 6621,
+     "samples": 1418,
+     "p50": 0.117,
+     "p95": 0.249,
+     "p99": 0.35,
+     "p999": null,
+     "max": 0.876
+    },
+    "drizzle": {
+     "ops": 3624,
+     "samples": 737,
+     "p50": 0.228,
+     "p95": 0.457,
+     "p99": null,
+     "p999": null,
+     "max": 1.02
+    },
+    "prisma7": {
+     "ops": 2400,
+     "samples": 489,
+     "p50": 0.362,
+     "p95": 0.62,
+     "p99": null,
+     "p999": null,
+     "max": 1.02
+    },
+    "prisma8": {
+     "ops": 1357,
+     "samples": 281,
+     "p50": 0.65,
+     "p95": 1.18,
+     "p99": null,
+     "p999": null,
+     "max": 2.07
+    }
+   }
+  },
+  {
+   "scenario": "Transaction: read and update",
+   "by": {
+    "bareorm": {
+     "ops": 3848,
+     "samples": 841,
+     "p50": 0.198,
+     "p95": 0.475,
+     "p99": null,
+     "p999": null,
+     "max": 0.734
+    },
+    "postgresjs": {
+     "ops": 3058,
+     "samples": 655,
+     "p50": 0.246,
+     "p95": 0.575,
+     "p99": null,
+     "p999": null,
+     "max": 1.77
+    },
+    "drizzle": {
+     "ops": 1581,
+     "samples": 323,
+     "p50": 0.524,
+     "p95": 1.01,
+     "p99": null,
+     "p999": null,
+     "max": 1.43
+    },
+    "prisma7": {
+     "ops": 920,
+     "samples": 191,
+     "p50": 0.989,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 2.9
+    },
+    "prisma8": {
+     "ops": 697,
+     "samples": 140,
+     "p50": 1.34,
+     "p95": null,
+     "p99": null,
+     "p999": null,
+     "max": 3.76
+    }
+   }
+  }
+ ]
+}

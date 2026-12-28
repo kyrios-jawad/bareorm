@@ -1,15 +1,21 @@
 <script setup lang="ts">
-import { clients, tests } from '../../data/benchmarks.json';
 import BenchBars from './BenchBars.vue';
+import { clients, count, names, tests } from './benchmarks';
 
-const props = defineProps<{ group?: string; only?: string[] }>();
-const shown = tests.filter(({ name, group }) => (props.only ? props.only.includes(name) : group === props.group));
-const bars = (ops: number[]) =>
-  ops.map((value, i) => ({ name: clients[i]!, value, own: i === 0 })).sort((a, b) => b.value - a.value);
+/** Operations per second for the named tests. */
+const props = defineProps<{ only: string[] }>();
+const charts = tests
+  .filter(({ scenario }) => props.only.includes(scenario))
+  .map(({ scenario, by }) => ({
+    title: scenario,
+    bars: clients
+      .map((client) => ({ name: names[client], value: by[client].ops, label: count(by[client].ops), own: client === 'bareorm' }))
+      .sort((a, b) => b.value - a.value),
+  }));
 </script>
 
 <template>
   <div class="bench-grid">
-    <BenchBars v-for="test in shown" :key="test.name" :title="test.name" :bars="bars(test.ops)" />
+    <BenchBars v-for="chart in charts" :key="chart.title" v-bind="chart" />
   </div>
 </template>

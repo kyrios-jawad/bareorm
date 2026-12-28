@@ -1,50 +1,64 @@
 ---
 title: Benchmarks
-description: BareORM compared with postgres.js, Drizzle, Prisma 7 and Prisma 8 across 14 PostgreSQL workloads, with the method, versions and limits explained.
+description: BareORM, postgres.js, Drizzle, Prisma 7 and Prisma 8 compared on PostgreSQL, with p50, p95, p99 and p99.9 latency, throughput, CPU and memory under load.
 aside: false
 ---
 
 # Benchmarks
 
-BareORM was measured against postgres.js, Drizzle and Prisma on 14 common jobs. It was faster than Drizzle and both versions of Prisma in all of them. postgres.js, which is a driver and not an ORM, was faster in three: 64 lookups at once, 64 inserts at once, and a join that returns 20 rows.
+RESULT_SUMMARY
 
-All figures are operations per second, so longer bars are better.
+There are two tests. The first puts steady traffic on a small web API and measures how long requests take. The second runs one kind of query at a time, as fast as each library can go.
 
-## Reading
+::: tip How to read the percentiles
+p50 is the typical request: half were faster. p95 and p99 describe the slow ones. A p99 of 5 ms means that 99 of every 100 requests finished within 5 ms. Slow requests are the ones people notice, so p99 usually matters more than the average.
+:::
 
-<BenchGrid group="read" />
+## Under steady traffic
 
-## Related data
+Each library served the same JSON API. Requests arrived at random moments, at a fixed average rate, whether or not earlier ones had finished. That is how real visitors behave.
 
-<BenchGrid group="related" />
+Half of the requests read one user. The rest were lists, joins, users with their posts, updates, inserts and transactions. For latency, CPU and memory, lower is better.
 
-Prisma 7 has no join in its query API. For the two join tests it selects the author through the relation, which it runs as two queries.
+<BenchLoad />
 
-## Writing
+CPU is the share of one processor core used by the API process, so it can pass 100% when Node.js uses more than one thread. "Could not keep up" means that more than 2,000 requests were waiting, and the run was stopped.
 
-<BenchGrid group="write" />
+## One query at a time
 
-## All results
+Choose a measurement. The best figure in each row is in bold.
 
 <BenchTable />
 
-## How the test works
+"64 at once" means that 64 callers were waiting for results at the same moment. Their time includes waiting for a free connection.
 
-Every client ran the same jobs on the same tables, with 10,000 users and 50,000 posts, using at most 10 connections. They took turns in slices of 60 milliseconds, one at a time, so that a change in the computer's speed affected all of them. Each figure is the median of 27 slices, collected in three separate runs.
+Prisma 7 has no join in its query API. For the two join tests it selects the author through the relation, which it runs as two queries.
 
-Each library used its default settings. Drizzle ran on the postgres.js driver.
+### Operations per second
+
+<BenchGrid :only="['Find by id', 'Find by id, 64 at once', '100 rows', '50 users with their posts', 'Insert 1,000 rows', 'Transaction: read and update']" />
+
+## How the tests work
+
+The tables hold 10,000 users and 50,000 posts. Every library used its default settings and at most 10 connections. Drizzle ran on the postgres.js driver. Before any timing, each library had to return the correct rows.
+
+**Steady traffic.** The API and the program that sends the requests are separate processes. Each rate ran three times per library, for five seconds after a one-second warm-up, and the libraries took turns going first. All of them received the same requests at the same moments. The clock starts when a request is due, not when it is sent, so time spent in a queue counts. Tests that leave this out make overloaded systems look much better than they are.
+
+**One query at a time.** The libraries took turns in slices of 250 milliseconds, so that a change in the computer's speed affected all of them. Every query was timed, and the percentiles come from all of the slices together. Operations per second is the median slice.
+
+A percentile appears only when at least ten samples were slower than it. Otherwise one unlucky query could decide the figure, and the table says n/a.
 
 | | |
 | --- | --- |
 | Clients | postgres.js 4.4.0, Drizzle 0.45.4, Prisma 7.10.1, Prisma 8.0.1 |
 | Runtime | Node.js 22.23.2 |
-| Database | PostgreSQL 17.11 on the same computer, with `fsync` off |
+| Database | PostgreSQL 17.11 on the same computer, with its default settings |
 | Computer | Intel Core i7-1255U, 40 GB of memory, Windows 11 |
 
 ## What to keep in mind
 
-- **The database was local.** Across a real network, each query waits for the wire, and the gaps for single queries become smaller.
-- **Writes were not forced to disk.** With `fsync` off, writes are faster than they would be on a production server.
+- **The database was local.** Across a real network, each query also waits for the wire, and the gaps for single queries become smaller.
+- **Everything shared one laptop.** The database, the API and the traffic all used the same processor. A server will give different figures, and the slowest percentiles vary the most from run to run.
 - **Defaults are not the limit.** Drizzle and Prisma both let you prepare queries by hand. That should bring them closer.
 - **We wrote the test.** Run it on your own hardware, with queries like yours, before you decide anything.
 
@@ -57,7 +71,9 @@ git clone https://github.com/kyrios-jawad/bareorm.git
 cd bareorm
 pnpm install
 pnpm bench:prisma
-BENCH_DATABASE_URL=postgres://localhost/scratch pnpm bench
+export BENCH_DATABASE_URL=postgres://localhost/scratch
+pnpm bench:load
+pnpm bench
 ```
 
-`pnpm bench:prisma` is needed once. It installs both Prisma versions and generates their clients.
+`pnpm bench:prisma` is needed once. It installs both Prisma versions and generates their clients. Set `BENCH_RATES=100,200` to choose the request rates, or `BENCH_ONLY=bareorm,drizzle` to compare fewer libraries.

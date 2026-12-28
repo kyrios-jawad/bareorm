@@ -71,3 +71,9 @@
   .home .band { padding-block: 52px; }
   .home div[class*='language-'] code { font-size: 13px; }
 }
+
+/* Measurement picker above the results table */
+.bench-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.bench-metrics button { min-height: 40px; padding: 0 14px; border-radius: 6px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font-size: 14px; font-weight: 600; }
+.bench-metrics button:hover { color: var(--vp-c-text-1); }
+.bench-metrics button[aria-pressed='true'] { background: var(--vp-c-brand-3); color: #fff; }

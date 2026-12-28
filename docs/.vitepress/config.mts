@@ -64,10 +64,11 @@ export default defineConfig({
     logo: '/logo.svg',
     nav: [
       { text: 'Docs', link: '/guide/getting-started', activeMatch: '/guide/' },
+      { text: 'Compare', link: '/compare/', activeMatch: '/compare/' },
       { text: 'Benchmarks', link: '/benchmarks' },
     ],
     sidebar: {
-      '/guide/': [
+      '/': [
         {
           text: 'Start here',
           items: [
@@ -90,6 +91,15 @@ export default defineConfig({
           items: [
             { text: 'How it works', link: '/guide/how-it-works' },
             { text: 'Benchmarks', link: '/benchmarks' },
+          ],
+        },
+        {
+          text: 'Comparisons',
+          items: [
+            { text: 'At a glance', link: '/compare/' },
+            { text: 'Prisma', link: '/compare/prisma' },
+            { text: 'Drizzle', link: '/compare/drizzle' },
+            { text: 'postgres.js', link: '/compare/postgres-js' },
           ],
         },
       ],
