@@ -6,7 +6,9 @@ aside: false
 
 # Benchmarks
 
-RESULT_SUMMARY
+At 2,000 requests per second, 99% of BareORM's requests finished within 3.7 milliseconds. Drizzle needed 16 milliseconds, and neither version of Prisma could keep up. postgres.js, which is a driver and not an ORM, was slightly ahead at 2.6 milliseconds.
+
+At 4,000 requests per second, only BareORM and postgres.js kept up. Both were close to their limit, and postgres.js was again faster.
 
 There are two tests. The first puts steady traffic on a small web API and measures how long requests take. The second runs one kind of query at a time, as fast as each library can go.
 

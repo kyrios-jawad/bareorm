@@ -1,5 +1,6 @@
 ---
 layout: page
+sidebar: false
 title: "BareORM: a fast PostgreSQL ORM for TypeScript"
 titleTemplate: false
 description: BareORM is a fast PostgreSQL ORM for TypeScript, with typed repositories, relations, joins, transactions and migrations. No runtime dependencies.
