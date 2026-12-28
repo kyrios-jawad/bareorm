@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  name String?
+  email String?
+  age Int?
+  active Boolean?
+  created_at DateTime? @db.Timestamptz(6)
+  posts Post[]
+
+  @@map("bench_users")
+}
+
+model Write {
+  id         Int       @id @default(autoincrement())
+  name String?
+  email String?
+  age Int?
+  active Boolean?
+  created_at DateTime? @db.Timestamptz(6)
+
+  @@map("bench_writes")
+}
+
+model Post {
+  id     Int     @id @default(autoincrement())
+  user_id Int?
+  title  String?
+  body   String?
+  user   User?   @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+  @@map("bench_posts")
+}

@@ -1,0 +1,14 @@
+{
+  "name": "bareorm-bench-prisma7",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "^8.23.1",
+    "prisma": "7.10.1"
+  },
+  "scripts": {
+    "setup:bench": "pnpm install --ignore-workspace --ignore-scripts && prisma generate"
+  }
+}

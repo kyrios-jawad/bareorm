@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://kyrios-jawad.github.io/bareorm/
+    about: Guides, configuration and benchmarks
+  - name: Security problem
+    url: https://github.com/kyrios-jawad/bareorm/security/advisories/new
+    about: Report it privately

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+bench/prisma7/generated/
+bench/prisma8/contract.json
+bench/prisma8/contract.d.ts
+docs/.vitepress/cache/
+docs/.vitepress/dist/

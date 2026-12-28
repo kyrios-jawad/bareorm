@@ -1,21 +1,15 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security fixes go into the latest release. Please update before you report a problem, in case it is already fixed.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please do not open a public issue. Use [GitHub's private report form](https://github.com/kyrios-jawad/bareorm/security/advisories/new) and include:
 
-Use this section to tell people how to report a vulnerability.
+- what an attacker could do
+- the steps or code that show it
+- the versions of BareORM, Node.js and PostgreSQL
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+We will work with you on a fix, and credit you in the release notes unless you prefer otherwise.

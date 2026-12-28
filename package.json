@@ -1,0 +1,72 @@
+{
+  "name": "bareorm",
+  "version": "0.2.0",
+  "description": "A fast PostgreSQL ORM for TypeScript with typed repositories, relations, joins, transactions and migrations. No runtime dependencies.",
+  "license": "MIT",
+  "author": "Syed Jawad",
+  "homepage": "https://kyrios-jawad.github.io/bareorm/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyrios-jawad/bareorm.git"
+  },
+  "bugs": "https://github.com/kyrios-jawad/bareorm/issues",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "bareorm": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:package": "node scripts/verify-package.mjs",
+    "check": "pnpm typecheck && pnpm test && pnpm build && pnpm verify:package",
+    "prepack": "pnpm build",
+    "bench": "pnpm build && node bench/run.mjs",
+    "bench:prisma": "pnpm --dir bench/prisma7 setup:bench && pnpm --dir bench/prisma8 setup:bench",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
+    "postgres": "^4.4.0",
+    "typescript": "~6.0.3",
+    "vitepress": "1.6.4",
+    "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "orm",
+    "typescript",
+    "query-builder",
+    "repository",
+    "migrations",
+    "database"
+  ]
+}

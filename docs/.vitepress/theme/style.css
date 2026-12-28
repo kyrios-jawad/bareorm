@@ -1,0 +1,73 @@
+:root {
+  --vp-font-family-base: 'Instrument Sans Variable', system-ui, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --vp-c-brand-1: #b92c12;
+  --vp-c-brand-2: #cf3518;
+  --vp-c-brand-3: #cf3518;
+  --vp-c-brand-soft: #cf351817;
+  --vp-c-text-1: #1c1917;
+  --vp-c-text-2: #57534e;
+  --vp-c-bg-alt: #f5f5f4;
+  --vp-c-bg-soft: #f5f5f4;
+  --bar: #a8a29e;
+  --own: #cf3518;
+}
+.dark {
+  --vp-c-brand-1: #ff8263;
+  --vp-c-brand-2: #ff6b47;
+  --vp-c-brand-3: #cf3518;
+  --vp-c-brand-soft: #ff6b4722;
+  --vp-c-text-1: #f5f5f4;
+  --vp-c-text-2: #b5afaa;
+  --vp-c-bg: #171412;
+  --vp-c-bg-alt: #1f1b19;
+  --vp-c-bg-soft: #26211e;
+  --vp-c-bg-elv: #26211e;
+  --bar: #6f6863;
+  --own: #ff6b47;
+}
+
+.vp-doc h1, .vp-doc h2, .vp-doc h3 { font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+
+/* Charts */
+.bench-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 32px 48px; margin: 24px 0 32px; }
+.vp-doc .bench, .bench { margin: 0; }
+.bench figcaption { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.bench dl { margin: 0; }
+.bench dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; font-size: 14px; line-height: 28px; }
+.bench dt { color: var(--vp-c-text-2); font-weight: 400; }
+.bench dd { margin: 0; display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.bench i { flex: none; height: 16px; min-width: 2px; width: calc((100% - 64px) * var(--share)); background: var(--bar); border-radius: 0 4px 4px 0; }
+.bench .own i { background: var(--own); }
+.bench .own dt, .bench .own dd { font-weight: 650; color: var(--vp-c-text-1); }
+.vp-doc .bench-table td:not(:first-child), .vp-doc .bench-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vp-doc .bench-table .best { font-weight: 700; }
+
+/* Home */
+.home { --edge: max(24px, calc((100vw - 1200px) / 2)); overflow-x: clip; }
+.home .hero, .home .row, .home .wide { padding-inline: var(--edge); }
+.home .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; padding-block: 72px 80px; }
+.vp-doc.home h1, .home h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; margin: 0; }
+.home .lead { font-size: 19px; line-height: 1.6; color: var(--vp-c-text-2); margin: 22px 0 28px; max-width: 34em; }
+.home .install { display: flex; align-items: center; justify-content: space-between; max-width: 400px; background: var(--vp-c-bg-soft); border-radius: 8px; padding: 4px 4px 4px 18px; }
+.home .install code { background: none; padding: 0; color: var(--vp-c-text-1); font-size: 15px; }
+.home .install button { min-width: 76px; height: 44px; border-radius: 6px; font-weight: 600; font-size: 14px; color: #fff; background: var(--vp-c-brand-3); }
+.home .install button:hover { background: #a92710; }
+.home .links p { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 22px 0 0; font-weight: 600; }
+.home .band { background: var(--vp-c-bg-alt); padding-block: 72px; margin: 0; }
+.vp-doc.home h2, .home h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; border: 0; margin: 0 0 16px; padding: 0; }
+.home p { font-size: 17px; line-height: 1.65; max-width: 40em; }
+.home .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px 64px; align-items: center; padding-block: 56px; }
+.home .row + .row { padding-top: 24px; }
+.home div[class*='language-'] { margin: 0; border-radius: 10px; }
+.home .hero div[class*="language-"] code { font-size: 12.5px; }
+.home .band div[class*='language-'] { background: var(--vp-c-bg); }
+.home .band .bench-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin: 36px 0 28px; }
+.home .last { padding-block: 72px 96px; }
+@media (max-width: 860px) {
+  .home .hero, .home .row { grid-template-columns: minmax(0, 1fr); }
+  .home .hero { padding-block: 40px 56px; gap: 40px; }
+  .home .row { padding-block: 40px; }
+  .home .band { padding-block: 52px; }
+  .home div[class*='language-'] code { font-size: 13px; }
+}

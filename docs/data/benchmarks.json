@@ -1,0 +1,19 @@
+{
+  "clients": ["BareORM","postgres.js","Drizzle","Prisma 7","Prisma 8"],
+  "tests": [
+    {"name":"Find by id","group":"read","ops":[24824,20981,5214,2959,2176]},
+    {"name":"Find by id, 64 at once","group":"read","ops":[167138,186483,20621,20061,3995]},
+    {"name":"100 rows","group":"read","ops":[7446,6798,2805,1761,793]},
+    {"name":"100 rows, 64 at once","group":"read","ops":[31286,19399,4598,2572,962]},
+    {"name":"5,000 rows","group":"read","ops":[477,363,150,85,25]},
+    {"name":"List of 100 ids","group":"read","ops":[5659,4592,1441,1440,730]},
+    {"name":"Join, 20 rows","group":"related","ops":[5122,6321,2856,1714,2091]},
+    {"name":"Join, 200 rows","group":"related","ops":[1518,1487,1210,1105,784]},
+    {"name":"50 users with their posts","group":"related","ops":[3475,3281,1002,950,489]},
+    {"name":"Insert one row","group":"write","ops":[16126,13022,4891,3894,1932]},
+    {"name":"Insert one row, 64 at once","group":"write","ops":[50504,61686,12814,8066,3812]},
+    {"name":"Insert 1,000 rows","group":"write","ops":[238,199,40,18,56]},
+    {"name":"Update by id","group":"write","ops":[16526,15524,6096,3776,1800]},
+    {"name":"Transaction: read and update","group":"write","ops":[2625,2129,908,538,387]}
+  ]
+}

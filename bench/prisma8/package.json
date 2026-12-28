@@ -1,0 +1,18 @@
+{
+  "name": "bareorm-bench-prisma8",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@prisma/orm-family-sql": "8.0.1",
+    "@prisma/orm-framework": "8.0.1",
+    "@prisma/orm-postgres": "8.0.1",
+    "@prisma/orm-target-postgres": "8.0.1",
+    "@prisma/orm-toolchain": "8.0.1",
+    "pg": "^8.23.1",
+    "prisma": "8.0.1",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "scripts": {
+    "setup:bench": "pnpm install --ignore-workspace --ignore-scripts && prisma contract emit"
+  }
+}
